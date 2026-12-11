@@ -1,0 +1,11 @@
+TURNOS DE MASAJES - Brenda Moyano
+=================================
+Subir TODOS estos archivos juntos a un hosting con https (GitHub Pages o Netlify):
+  index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, apple-touch-icon.png
+
+En el celular (Android):
+  1. Abrir el link en Chrome.
+  2. Menú ⋮ > "Instalar app" (o "Agregar a la pantalla principal").
+  3. Queda el ícono con el logo; abre a pantalla completa y funciona sin internet.
+
+Los turnos se guardan en el celular. Usar la pestaña Respaldo cada tanto.

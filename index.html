@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnos de masajes</title>
+<meta name="claude:search" content="Agenda de turnos para masajes pensada para usar desde el celular. Se elige el día y el tipo de masaje, y la agenda muestra solo los horarios libres respetando la duración más un margen entre turnos. Cada turno tiene botones para mandar el recordatorio por WhatsApp y agregarlo al calendario. Tonos lila y orquídea con logo circular, estilo app de reservas.">
+<meta name="theme-color" content="#efe5f7">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8fd,#1a1622);--card:light-dark(#fff,#241f2e);--ink:light-dark(#2e2a5a,#efeaf8);--mut:light-dark(#6f6890,#b9b0cf);--line:light-dark(#e6dcf0,#3a3249);--soft:light-dark(#f3ecf9,#2e2740);--head:light-dark(#efe5f7,#2a2238);--headInk:light-dark(#2e2a5a,#f1eafb);--headMut:light-dark(#8a5a9e,#cfaee2);--acc:#a8459a;--accInk:#fff;--acc2:light-dark(#a8459a,#e3a0d6);--ok:light-dark(#1d7a52,#6fd3a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:800}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+main{max-width:720px;margin:0 auto;padding:0 16px 96px}
+h2{font-size:20px;margin:28px 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--head);color:var(--headInk);padding:18px 16px 0}
+header .in{max-width:720px;margin:0 auto}
+header h1{margin:0;line-height:1;font-weight:400}
+.marca{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.marca img{width:80px;height:80px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 2px #b0479a,0 4px 14px #6b3f8a33;flex:none}
+.t1{display:block;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:30px;letter-spacing:.03em}
+.t2{display:block;font-family:"Great Vibes",cursive;font-size:36px;color:var(--acc2);margin-top:-4px}
+#fechaLarga{margin:0 0 14px;color:var(--headMut);font-size:17px}
+#fechaLarga::first-letter{text-transform:uppercase}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav button,.nav input{background:light-dark(#ffffffb3,#ffffff14);border-color:light-dark(#dccbec,#ffffff30);color:var(--headInk)}
+.nav input{width:auto;flex:1 1 150px}
+.tabs{display:flex;gap:4px;margin-top:16px}
+.tabs button{flex:1;border:0;border-radius:14px 14px 0 0;background:transparent;color:var(--headMut);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--headInk);font-weight:800}
+</style>
+<header><div class="in">
+  <div class="marca"><img src="data:image/webp;base64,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" alt="Brenda Moyano, masajista profesional" width="76" height="76"><h1><span class="t1">Turnos</span><span class="t2">de masajes</span></h1></div>
+  <p id="fechaLarga"></p>
+  <div class="nav">
+    <button id="prev" aria-label="Día anterior">‹</button>
+    <input type="date" id="fecha" aria-label="Fecha">
+    <button id="next" aria-label="Día siguiente">›</button>
+    <button id="hoy">Hoy</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="agenda" aria-selected="true">Agenda</button>
+    <button role="tab" data-v="ajustes" aria-selected="false">Ajustes</button>
+    <button role="tab" data-v="respaldo" aria-selected="false">Respaldo</button>
+  </div>
+</div></header>
+
+<main>
+
+<style>
+.aviso{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.nuevo{margin-top:16px;background:var(--card);box-shadow:0 6px 20px light-dark(#a8459a1a,#0000);border:1px solid var(--line);border-radius:18px;padding:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.seg button{flex-direction:column;align-items:flex-start;padding:10px 14px;text-align:left}
+.seg button small{color:var(--mut)}
+.seg button[aria-pressed=true]{border:2px solid var(--acc);background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{min-width:76px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.prox{font-size:15px;margin:14px 0 2px}
+.prox b{color:var(--acc2)}
+.vacio{color:var(--mut);margin:8px 0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+</style>
+<section id="vAgenda">
+  <div id="avisos"></div>
+  <div class="nuevo">
+    <h2 style="margin-top:0">Nuevo turno</h2>
+    <div class="seg" id="tipos"></div>
+    <p class="prox" id="prox"></p>
+    <div class="chips" id="chips"></div>
+    <details><summary>Poner una hora a mano</summary><input type="time" id="hmano" step="300" aria-label="Hora a mano"></details>
+    <div class="dos">
+      <div><label for="nom">Nombre</label><input id="nom" autocomplete="off"></div>
+      <div><label for="tel">Celular (para WhatsApp)</label><input id="tel" inputmode="tel" autocomplete="off" placeholder="11 2345 6789"><p class="hint">Con código de área, sin 0 ni 15.</p></div>
+    </div>
+    <label for="nota">Nota</label><input id="nota" autocomplete="off">
+    <p style="margin:16px 0 0"><button class="pri" id="guardar" style="width:100%">Reservar turno</button></p>
+  </div>
+
+<style>
+ol.dia{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.turno{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px}
+.turno .hr b{font-size:22px;font-weight:800;color:var(--acc2);display:block;line-height:1.1}
+.turno .hr span{color:var(--mut);font-size:14px}
+.turno .info b{font-size:17px}
+.turno .info small{display:block;color:var(--mut);font-size:14px}
+.badge{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;margin-top:4px;background:var(--soft)}
+.badge.ok{color:var(--ok)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts .btn,.acts button{flex:1 1 130px;font-size:15px}
+.wa{background:#1f9d55;border-color:#1f9d55;color:#fff!important;font-weight:600}
+.margen{font-size:13px;color:var(--mut);padding:0 14px}
+</style>
+  <h2 id="tDia">Turnos del día</h2>
+  <ol class="dia" id="lista"></ol>
+</section>
+
+<style>
+.fila{display:grid;grid-template-columns:110px auto 1fr 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.fila input[type=checkbox]{width:24px;min-height:24px}
+@media(max-width:480px){.fila{grid-template-columns:1fr auto;}.fila input[type=time]{grid-column:span 1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+</style>
+<section id="vAjustes" hidden>
+  <div class="card">
+    <h2 style="margin-top:0">Tipos de masaje</h2>
+    <div id="cfgTipos"></div>
+    <div class="dos">
+      <div><label for="tol">Margen entre turnos (min)</label><input id="tol" type="number" min="0" max="60" inputmode="numeric"></div>
+      <div><label for="step">Mostrar horarios cada (min)</label><input id="step" type="number" min="5" max="60" step="5" inputmode="numeric"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Horario de atención</h2>
+    <div id="cfgHor"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Mensaje de recordatorio</h2>
+    <textarea id="plant" rows="4"></textarea>
+    <p class="hint">Se reemplazan: {nombre} {masaje} {fecha} {hora} {duracion}</p>
+  </div>
+  <p><button class="pri" id="gCfg" style="width:100%">Guardar ajustes</button></p>
+</section>
+
+<section id="vRespaldo" hidden>
+  <div class="card">
+    <h2 style="margin-top:0">Instalar en el celular</h2>
+    <p>En Android, abrir esta página en Chrome → menú <b>⋮</b> → <b>Agregar a la pantalla principal</b>. Queda como una app más.</p>
+    <p class="hint">Los turnos se guardan en este celular. Conviene copiar el respaldo cada tanto y mandárselo a una misma por WhatsApp o mail.</p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Copiar respaldo</h2>
+    <textarea id="bk" rows="5" readonly></textarea>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button id="copiar" class="pri">Copiar</button><button id="bajar">Descargar archivo</button></p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Restaurar respaldo</h2>
+    <textarea id="imp" rows="4" placeholder="Pegar acá el respaldo"></textarea>
+    <p><button id="restaurar">Restaurar (reemplaza todo)</button></p>
+  </div>
+</section>
+</main>
+
+<style>
+#dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+#dlg[hidden]{display:none}
+#dlg div{background:var(--card);border-radius:18px;padding:20px;max-width:420px;width:100%}
+#dlg p{margin:0 0 16px}
+#dlg nav{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<div id="dlg" hidden><div role="dialog" aria-modal="true"><p id="dlgT"></p><nav><button id="dlgNo">Cancelar</button><button id="dlgSi" class="pri">Sí</button></nav></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const K='turnos_masajes_v1';
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const toMin=s=>{const[a,b]=String(s).split(':').map(Number);return a*60+b};
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function defaults(){
+  const hoy=iso(new Date());
+  const h=['07:00','20:00'];
+  return{cfg:{tol:10,step:10,
+    tipos:[{id:'cc',nombre:'Cuerpo completo',min:60},{id:'in',nombre:'Integral (medio cuerpo)',min:30}],
+    horario:{0:null,1:h,2:h,3:h,4:h,5:h,6:['08:00','13:00']},
+    plantilla:'¡Hola {nombre}! Te recuerdo tu turno de masaje ({masaje}) el {fecha} a las {hora} hs. Si no podés venir, avisame así libero el horario. ¡Te espero!'},
+    turnos:[
+      {id:'e1',fecha:hoy,ini:420,tipo:'cc',nombre:'Laura',tel:'',nota:'',avisado:true,ej:true},
+      {id:'e2',fecha:hoy,ini:490,tipo:'in',nombre:'Sofía',tel:'',nota:'',avisado:false,ej:true}]};
+}
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.cfg||!Array.isArray(S.turnos))S=defaults();
+let dia=iso(new Date()),tipoSel=S.cfg.tipos[0].id,horaSel=null,vista='agenda';
+
+const toastEl=$('#toast');let tt;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Este navegador no deja guardar: usá Respaldo')}}
+function ask(t,si='Sí'){return new Promise(r=>{$('#dlgT').textContent=t;$('#dlgSi').textContent=si;$('#dlg').hidden=false;$('#dlgSi').focus();
+  const fin=v=>{$('#dlg').hidden=true;$('#dlgSi').onclick=$('#dlgNo').onclick=null;r(v)};
+  $('#dlgSi').onclick=()=>fin(true);$('#dlgNo').onclick=()=>fin(false)})}
+
+const tipo=id=>S.cfg.tipos.find(t=>t.id===id)||S.cfg.tipos[0];
+const fin=t=>t.ini+(+tipo(t.tipo).min);
+const tol=()=>+S.cfg.tol||0;
+const delDia=f=>S.turnos.filter(t=>t.fecha===f).sort((a,b)=>a.ini-b.ini);
+const horario=f=>S.cfg.horario[parse(f).getDay()];
+const choca=(f,ini,dur,salvo)=>delDia(f).filter(x=>x.id!==salvo&&!(ini>=fin(x)+tol()||ini+dur+tol()<=x.ini));
+
+function libres(f,dur){
+  const h=horario(f);if(!h)return[];
+  const a=toMin(h[0]),b=toMin(h[1]),st=Math.max(5,+S.cfg.step||10);
+  let desde=a;
+  if(f===iso(new Date())){const n=new Date();desde=n.getHours()*60+n.getMinutes()}
+  const r=[];
+  for(let t=a;t+dur<=b;t+=st){if(t>=desde&&!choca(f,t,dur).length)r.push(t)}
+  return r;
+}
+const fLarga=f=>parse(f).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const fMsg=f=>parse(f).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'numeric'});
+
+function mensaje(t){
+  const v={nombre:t.nombre,masaje:tipo(t.tipo).nombre.toLowerCase(),fecha:fMsg(t.fecha),hora:hm(t.ini),duracion:tipo(t.tipo).min+' min'};
+  return S.cfg.plantilla.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
+}
+function numWA(tel){
+  let d=String(tel||'').replace(/\D/g,'');if(!d)return'';
+  if(d.startsWith('54'))return d;
+  d=d.replace(/^0/,'');
+  return '549'+d;
+}
+const urlWA=t=>'https://wa.me/'+numWA(t.tel)+'?text='+encodeURIComponent(mensaje(t));
+function urlCal(t){
+  const d=t.fecha.replace(/-/g,''),st=m=>d+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';
+  const det=[t.tel?'Cel: '+t.tel:'',t.nota||''].filter(Boolean).join('\n');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Masaje '+tipo(t.tipo).nombre+' – '+t.nombre)+'&dates='+st(t.ini)+'/'+st(fin(t))+'&ctz=America/Argentina/Buenos_Aires&details='+encodeURIComponent(det);
+}
+
+function renderAvisos(){
+  const man=addDays(iso(new Date()),1);
+  const pend=delDia(man).filter(t=>!t.avisado).length;
+  const ej=S.turnos.some(t=>t.ej);
+  let h='';
+  if(pend)h+=`<div class="aviso"><span>Mañana hay <b>${pend}</b> ${pend>1?'turnos':'turno'} sin recordatorio.</span><button data-act="irman">Ver mañana</button></div>`;
+  if(ej)h+=`<div class="aviso"><span>Laura y Sofía son turnos de ejemplo.</span><button data-act="borrarej">Borrar ejemplos</button></div>`;
+  $('#avisos').innerHTML=h;
+}
+function renderNuevo(){
+  $('#tipos').innerHTML=S.cfg.tipos.map(t=>`<button data-tipo="${esc(t.id)}" aria-pressed="${t.id===tipoSel}"><b>${esc(t.nombre)}</b><small>${+t.min} min + ${tol()} de margen</small></button>`).join('');
+  const dur=+tipo(tipoSel).min,L=libres(dia,dur);
+  if(horaSel!==null&&!L.includes(horaSel))horaSel=null;
+  if(!horario(dia)){$('#prox').innerHTML='';$('#chips').innerHTML='<p class="vacio">Este día no se atiende (se cambia en Ajustes).</p>';return}
+  if(!L.length){$('#prox').innerHTML='';$('#chips').innerHTML='<p class="vacio">No queda lugar para este masaje en el día.</p>';return}
+  $('#prox').innerHTML=`Próximo horario libre: <b>${hm(L[0])}</b> · tocá uno para elegirlo`;
+  $('#chips').innerHTML=L.map(t=>`<button data-hora="${t}" aria-pressed="${t===horaSel}">${hm(t)}</button>`).join('');
+}
+function renderLista(){
+  const ts=delDia(dia);
+  $('#tDia').textContent=ts.length?`Turnos del día (${ts.length})`:'Turnos del día';
+  if(!ts.length){$('#lista').innerHTML='<li class="vacio">Todavía no hay turnos este día.</li>';return}
+  $('#lista').innerHTML=ts.map(t=>{const tp=tipo(t.tipo);return `<li class="turno">
+    <div class="hr"><b>${hm(t.ini)}</b><span>a ${hm(fin(t))}</span></div>
+    <div class="info"><b>${esc(t.nombre)}</b><small>${esc(tp.nombre)} · ${+tp.min} min · libre desde ${hm(fin(t)+tol())}</small>${t.nota?`<small>${esc(t.nota)}</small>`:''}
+      <span class="badge ${t.avisado?'ok':''}">${t.avisado?'Recordatorio enviado':'Falta recordatorio'}</span></div>
+    <div class="acts">
+      <a class="btn wa" href="${esc(urlWA(t))}" target="_blank" rel="noopener" data-act="wa" data-id="${esc(t.id)}">Recordatorio WhatsApp</a>
+      <a class="btn" href="${esc(urlCal(t))}" target="_blank" rel="noopener">Agregar al calendario</a>
+      <button data-act="avisado" data-id="${esc(t.id)}">${t.avisado?'Marcar sin enviar':'Marcar enviado'}</button>
+      <button data-act="borrar" data-id="${esc(t.id)}">Cancelar turno</button>
+    </div></li>`}).join('');
+}
+function renderAjustes(){
+  $('#cfgTipos').innerHTML=S.cfg.tipos.map((t,i)=>`<div class="dos"><div><label for="tn${i}">Nombre</label><input id="tn${i}" value="${esc(t.nombre)}"></div><div><label for="tm${i}">Duración (min)</label><input id="tm${i}" type="number" min="10" step="5" inputmode="numeric" value="${+t.min}"></div></div>`).join('');
+  $('#tol').value=S.cfg.tol;$('#step').value=S.cfg.step;
+  $('#cfgHor').innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=S.cfg.horario[d];return `<div class="fila"><span>${DIAS[d]}</span><input type="checkbox" id="ha${d}" ${h?'checked':''} aria-label="Atiende el ${DIAS[d]}"><input type="time" id="hd${d}" value="${h?h[0]:'08:00'}" aria-label="Desde"><input type="time" id="hh${d}" value="${h?h[1]:'18:00'}" aria-label="Hasta"></div>`}).join('');
+  $('#plant').value=S.cfg.plantilla;
+}
+function render(){
+  $('#fecha').value=dia;$('#fechaLarga').textContent=fLarga(dia);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vista));
+  $('#vAgenda').hidden=vista!=='agenda';$('#vAjustes').hidden=vista!=='ajustes';$('#vRespaldo').hidden=vista!=='respaldo';
+  if(vista==='agenda'){renderAvisos();renderNuevo();renderLista()}
+  if(vista==='ajustes')renderAjustes();
+  if(vista==='respaldo')$('#bk').value=JSON.stringify(S);
+}
+
+$('#prev').onclick=()=>{dia=addDays(dia,-1);horaSel=null;render()};
+$('#next').onclick=()=>{dia=addDays(dia,1);horaSel=null;render()};
+$('#hoy').onclick=()=>{dia=iso(new Date());horaSel=null;render()};
+$('#fecha').onchange=e=>{if(e.target.value){dia=e.target.value;horaSel=null;render()}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){vista=b.dataset.v;render()}};
+
+$('#tipos').onclick=e=>{const b=e.target.closest('[data-tipo]');if(b){tipoSel=b.dataset.tipo;render()}};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-hora]');if(b){horaSel=+b.dataset.hora;$('#hmano').value='';renderNuevo()}};
+
+$('#guardar').onclick=async()=>{
+  const nombre=$('#nom').value.trim();
+  if(!nombre){toast('Falta el nombre');$('#nom').focus();return}
+  let ini=horaSel;
+  if($('#hmano').value)ini=toMin($('#hmano').value);
+  if(ini===null){toast('Elegí un horario');return}
+  const dur=+tipo(tipoSel).min,c=choca(dia,ini,dur);
+  if(c.length&&!await ask(`A las ${hm(ini)} se superpone con ${c.map(x=>x.nombre).join(', ')} (contando el margen). ¿Reservar igual?`,'Reservar igual'))return;
+  const t={id:uid(),fecha:dia,ini,tipo:tipoSel,nombre,tel:$('#tel').value.trim(),nota:$('#nota').value.trim(),avisado:false};
+  S.turnos.push(t);save();
+  $('#nom').value=$('#tel').value=$('#nota').value=$('#hmano').value='';horaSel=null;
+  toast(`Reservado: ${nombre}, ${hm(ini)} a ${hm(fin(t))}`);render();
+};
+
+document.querySelector('main').addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,t=S.turnos.find(x=>x.id===el.dataset.id);
+  if(a==='wa'&&t){t.avisado=true;save();setTimeout(render,300)}
+  if(a==='avisado'&&t){t.avisado=!t.avisado;save();render()}
+  if(a==='borrar'&&t&&await ask(`¿Cancelar el turno de ${t.nombre} a las ${hm(t.ini)}? El horario queda libre.`,'Cancelar turno')){S.turnos=S.turnos.filter(x=>x!==t);save();toast('Turno cancelado');render()}
+  if(a==='irman'){dia=addDays(iso(new Date()),1);render()}
+  if(a==='borrarej'){S.turnos=S.turnos.filter(x=>!x.ej);save();render()}
+});
+
+$('#gCfg').onclick=()=>{
+  S.cfg.tipos.forEach((t,i)=>{t.nombre=$('#tn'+i).value.trim()||t.nombre;const m=+$('#tm'+i).value;if(m>=10)t.min=m});
+  S.cfg.tol=Math.max(0,+$('#tol').value||0);S.cfg.step=Math.max(5,+$('#step').value||10);
+  for(const d of [0,1,2,3,4,5,6])S.cfg.horario[d]=$('#ha'+d).checked?[$('#hd'+d).value||'08:00',$('#hh'+d).value||'18:00']:null;
+  S.cfg.plantilla=$('#plant').value.trim()||S.cfg.plantilla;
+  save();toast('Ajustes guardados');vista='agenda';render();
+};
+
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('#bk').value);toast('Respaldo copiado')}catch(e){$('#bk').select();toast('Mantené apretado el texto y copialo')}};
+$('#bajar').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#bk').value],{type:'application/json'}));a.download='turnos-respaldo-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('No se pudo descargar: usá Copiar')}};
+$('#restaurar').onclick=async()=>{
+  let d;try{d=JSON.parse($('#imp').value)}catch(e){toast('El texto no es un respaldo válido');return}
+  if(!d||!d.cfg||!Array.isArray(d.turnos)){toast('El texto no es un respaldo válido');return}
+  if(await ask(`Se reemplazan todos los turnos por los del respaldo (${d.turnos.length} turnos). ¿Seguir?`,'Restaurar')){S=d;save();$('#imp').value='';toast('Respaldo restaurado');vista='agenda';render()}
+};
+
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
